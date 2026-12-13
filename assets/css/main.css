@@ -99,7 +99,7 @@ input, select, textarea {
 	}
 
 	body {
-		background: #ffffff;
+		background: #121212; /* ★ DM */
 	}
 
 		body.is-preload *, body.is-preload *:before, body.is-preload *:after {
@@ -152,8 +152,8 @@ input, select, textarea {
 		}
 
 	body {
-		background-color: #ffffff;
-		color: #000000;
+		background-color: #121212; /* ★ DM */
+		color: #b8bec4; /* ★ DM */
 	}
 
 	body, input, select, textarea {
@@ -163,16 +163,25 @@ input, select, textarea {
 		line-height: 1.65;
 	}
 
+	/* ★ DM: smoother link hover (underline fades to accent instead of vanishing) + keyboard focus ring */
 	a {
-		-moz-transition: color 0.2s ease-in-out;
-		-webkit-transition: color 0.2s ease-in-out;
-		-ms-transition: color 0.2s ease-in-out;
-		transition: color 0.2s ease-in-out;
+		-moz-transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
+		-webkit-transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
+		-ms-transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
+		transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
 		text-decoration: underline;
+		text-decoration-color: rgba(255, 255, 255, 0.35);
+		text-underline-offset: 0.18em;
 	}
 
 		a:hover {
-			text-decoration: none;
+			text-decoration-color: currentColor;
+		}
+
+		a:focus-visible {
+			outline: 2px solid #47D3E5;
+			outline-offset: 3px;
+			border-radius: 2px;
 		}
 
 	strong, b {
@@ -316,11 +325,11 @@ input, select, textarea {
 	}
 
 	input, select, textarea {
-		color: #000000;
+		color: #b8bec4; /* ★ DM */
 	}
 
 	a {
-		color: #000000;
+		color: #f2f4f5; /* ★ DM */
 	}
 
 		a:hover {
@@ -328,24 +337,24 @@ input, select, textarea {
 		}
 
 	strong, b {
-		color: #000000;
+		color: #f2f4f5; /* ★ DM */
 	}
 
 	h1, h2, h3, h4, h5, h6 {
-		color: #000000;
+		color: #f2f4f5; /* ★ DM */
 	}
 
 	blockquote {
-		border-left-color: rgba(0, 0, 0, 0.2);
+		border-left-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 	}
 
 	code {
-		background: rgba(0, 0, 0, 0.05);
-		border-color: rgba(0, 0, 0, 0.2);
+		background: rgba(255, 255, 255, 0.08); /* ★ DM */
+		border-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 	}
 
 	hr {
-		border-bottom-color: rgba(0, 0, 0, 0.2);
+		border-bottom-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 	}
 
 /* Row */
@@ -2187,8 +2196,8 @@ input, select, textarea {
 	button,
 	.button {
 		background-color: transparent;
-		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
-		color: #000000 !important;
+		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); /* ★ DM */
+		color: #f2f4f5 !important; /* ★ DM */
 	}
 
 		input[type="submit"]:hover,
@@ -2215,9 +2224,9 @@ input, select, textarea {
 		input[type="button"].primary,
 		button.primary,
 		.button.primary {
-			background-color: #000000;
+			background-color: #f2f4f5; /* ★ DM */
 			box-shadow: none;
-			color: #ffffff !important;
+			color: #121212 !important; /* ★ DM */
 		}
 
 			input[type="submit"].primary:hover,
@@ -2474,7 +2483,7 @@ input, select, textarea {
 	}
 
 	label {
-		color: #000000;
+		color: #f2f4f5; /* ★ DM */
 	}
 
 	input[type="text"],
@@ -2485,7 +2494,7 @@ input, select, textarea {
 	input[type="url"],
 	select,
 	textarea {
-		border-color: rgba(0, 0, 0, 0.2);
+		border-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 	}
 
 		input[type="text"]:focus,
@@ -2501,29 +2510,29 @@ input, select, textarea {
 		}
 
 	select {
-		background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' preserveAspectRatio='none' viewBox='0 0 40 40'%3E%3Cpath d='M9.4,12.3l10.4,10.4l10.4-10.4c0.2-0.2,0.5-0.4,0.9-0.4c0.3,0,0.6,0.1,0.9,0.4l3.3,3.3c0.2,0.2,0.4,0.5,0.4,0.9 c0,0.4-0.1,0.6-0.4,0.9L20.7,31.9c-0.2,0.2-0.5,0.4-0.9,0.4c-0.3,0-0.6-0.1-0.9-0.4L4.3,17.3c-0.2-0.2-0.4-0.5-0.4-0.9 c0-0.4,0.1-0.6,0.4-0.9l3.3-3.3c0.2-0.2,0.5-0.4,0.9-0.4S9.1,12.1,9.4,12.3z' fill='rgba(0, 0, 0, 0.2)' /%3E%3C/svg%3E");
+		background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' preserveAspectRatio='none' viewBox='0 0 40 40'%3E%3Cpath d='M9.4,12.3l10.4,10.4l10.4-10.4c0.2-0.2,0.5-0.4,0.9-0.4c0.3,0,0.6,0.1,0.9,0.4l3.3,3.3c0.2,0.2,0.4,0.5,0.4,0.9 c0,0.4-0.1,0.6-0.4,0.9L20.7,31.9c-0.2,0.2-0.5,0.4-0.9,0.4c-0.3,0-0.6-0.1-0.9-0.4L4.3,17.3c-0.2-0.2-0.4-0.5-0.4-0.9 c0-0.4,0.1-0.6,0.4-0.9l3.3-3.3c0.2-0.2,0.5-0.4,0.9-0.4S9.1,12.1,9.4,12.3z' fill='rgba(255, 255, 255, 0.2)' /%3E%3C/svg%3E"); /* ★ DM */
 	}
 
 		select option {
-			color: #000000;
-			background: #ffffff;
+			color: #f2f4f5; /* ★ DM */
+			background: #1a1a1a; /* ★ DM */
 		}
 
 	input[type="checkbox"] + label,
 	input[type="radio"] + label {
-		color: #000000;
+		color: #f2f4f5; /* ★ DM */
 	}
 
 		input[type="checkbox"] + label:before,
 		input[type="radio"] + label:before {
-			border-color: rgba(0, 0, 0, 0.2);
+			border-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 		}
 
 	input[type="checkbox"]:checked + label:before,
 	input[type="radio"]:checked + label:before {
-		background-color: #000000;
-		border-color: #000000;
-		color: #ffffff;
+		background-color: #f2f4f5; /* ★ DM */
+		border-color: #f2f4f5; /* ★ DM */
+		color: #121212; /* ★ DM */
 	}
 
 	input[type="checkbox"]:focus + label:before,
@@ -2533,19 +2542,19 @@ input, select, textarea {
 	}
 
 	::-webkit-input-placeholder {
-		color: rgba(0, 0, 0, 0.75) !important;
+		color: rgba(255, 255, 255, 0.6) !important; /* ★ DM */
 	}
 
 	:-moz-placeholder {
-		color: rgba(0, 0, 0, 0.75) !important;
+		color: rgba(255, 255, 255, 0.6) !important; /* ★ DM */
 	}
 
 	::-moz-placeholder {
-		color: rgba(0, 0, 0, 0.75) !important;
+		color: rgba(255, 255, 255, 0.6) !important; /* ★ DM */
 	}
 
 	:-ms-input-placeholder {
-		color: rgba(0, 0, 0, 0.75) !important;
+		color: rgba(255, 255, 255, 0.6) !important; /* ★ DM */
 	}
 
 /* Icon */
@@ -2611,10 +2620,11 @@ input, select, textarea {
 	}
 
 	.icon.style2:before {
-		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); /* ★ DM */
 	}
 
 	a.icon.style2:hover:before {
+		background-color: rgba(71, 211, 229, 0.12); /* ★ DM */
 		box-shadow: inset 0 0 0 1px #47D3E5;
 		color: #47D3E5;
 	}
@@ -2997,31 +3007,31 @@ input, select, textarea {
 		}
 
 	table tbody tr {
-		border-color: rgba(0, 0, 0, 0.2);
+		border-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 	}
 
 		table tbody tr:nth-child(2n + 1) {
-			background-color: rgba(0, 0, 0, 0.05);
+			background-color: rgba(255, 255, 255, 0.05); /* ★ DM */
 		}
 
 		table tbody tr.alt {
-			background-color: rgba(0, 0, 0, 0.05) !important;
+			background-color: rgba(255, 255, 255, 0.05) !important; /* ★ DM */
 		}
 
 	table th {
-		color: #000000;
+		color: #f2f4f5; /* ★ DM */
 	}
 
 	table thead {
-		border-bottom-color: rgba(0, 0, 0, 0.2);
+		border-bottom-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 	}
 
 	table tfoot {
-		border-top-color: rgba(0, 0, 0, 0.2);
+		border-top-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 	}
 
 	table.alt tbody tr td {
-		border-color: rgba(0, 0, 0, 0.2);
+		border-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 	}
 
 	table.uniform tbody tr:nth-child(2n + 1) {
@@ -7263,12 +7273,12 @@ input, select, textarea {
 
 	.wrapper.style2 {
 		padding: 7rem;
-		background-color: #eeeeee;
+		background-color: #181818; /* ★ DM */
 	}
 
 		.wrapper.style2 > .inner {
 			padding: 5.25rem 3.5rem 3.25rem 3.5rem ;
-			background-color: #ffffff;
+			background-color: #1e1e1e; /* ★ DM */
 			border-radius: 0.5rem;
 			margin: 0 auto;
 			max-width: 100%;
@@ -8244,7 +8254,7 @@ input, select, textarea {
 	}
 
 	.index > * {
-		border-top-color: rgba(0, 0, 0, 0.2);
+		border-top-color: rgba(255, 255, 255, 0.2); /* ★ DM */
 	}
 
 /* Wrapper */
@@ -8601,3 +8611,29 @@ input, select, textarea {
 			#wrapper.divided > .invert:first-child {
 				box-shadow: none !important;
 			}
+
+/* ★ DM: extra rules added at the end of the file */
+
+	:root {
+		color-scheme: dark;
+	}
+
+	::selection {
+		background: rgba(71, 211, 229, 0.35);
+		color: #ffffff;
+	}
+
+	/* Round icon buttons: show the focus ring around the circle, not the text box */
+	a.icon.style2:focus-visible {
+		outline: none;
+	}
+
+	a.icon.style2:focus-visible:before {
+		box-shadow: inset 0 0 0 2px #47D3E5;
+		color: #47D3E5;
+	}
+
+	/* The Threads glyph only exists in Font Awesome 6 (loaded from the CDN in index.html) */
+	.icon.brands.fa-threads:before {
+		font-family: 'Font Awesome 6 Brands';
+	}
