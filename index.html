@@ -33,6 +33,7 @@
 						<div class="content">
 							<h1>Adam Yudha Pranata</h1>
 							<p class="major">A moderate generalist.</p>
+
 						<ul class="icons">
 								<li><a href="https://www.facebook.com/yudhadam" class="icon brands style2 fa-facebook-f" aria-label="Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer"><span class="label">Facebook</span></a></li>
 								<li><a href="https://www.instagram.com/yudhadam/" class="icon brands style2 fa-instagram" aria-label="Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer"><span class="label">Instagram</span></a></li>
@@ -43,7 +44,7 @@
 						</div>
 						<div class="image">
 
-							<img src="images/banner.webp" alt="Black and white stencil-style portrait of Adam Yudha Pranata with arms crossed" width="960" height="960" fetchpriority="high" />
+							<img src="images/banner.webp" alt="Sunset gradient stencil-style portrait of Adam Yudha Pranata with arms crossed" width="960" height="960" fetchpriority="high" />
 						</div>
 					</section>
 
@@ -56,6 +57,7 @@
 
 			</div>
 
+		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
 			<script src="assets/js/jquery.scrollex.min.js"></script>
 			<script src="assets/js/jquery.scrolly.min.js"></script>
@@ -79,6 +81,7 @@
 					var els = [nameEl, tagEl];
 
 					var heights = els.map(function (el) { return el.offsetHeight; });
+					var widths = els.map(function (el) { return el.getBoundingClientRect().width; });
 
 					var cursor = document.createElement('span');
 					cursor.className = 'typing-cursor';
@@ -87,6 +90,7 @@
 					var items = els.map(function (el, n) {
 						var text = el.textContent.trim();
 						el.style.minHeight = heights[n] + 'px';
+						el.style.minWidth = widths[n] + 'px'; // ★ GTA
 						el.textContent = '';
 
 						var sr = document.createElement('span');
