@@ -8686,3 +8686,50 @@ input, select, textarea {
 		white-space: nowrap;
 		border: 0;
 	}
+
+/* ★ FIX: snapped / half-width windows
+   The template only stacked the banner (image on top, text below) in portrait windows,
+   and it always cropped the photo with object-fit: cover. In a half-snapped window the
+   page is almost square, so the photo got cut in half sideways, and in tall windows the
+   head got cut off at the top.
+   Now: windows up to 5:4 (width:height) use the stacked layout, and the photo is shown
+   whole (contain) instead of cropped. The photo has a transparent background, so the
+   extra space is invisible. */
+
+	@media screen and (max-aspect-ratio: 5/4) {
+
+		.banner.style1 {
+			flex-direction: column-reverse;
+			text-align: center;
+		}
+
+			.banner.style1 .content {
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				width: 100%;
+				max-width: 100%;
+			}
+
+			.banner.style1 .image {
+				width: 100%;
+				max-width: 100%;
+				height: 45vh;
+			}
+
+			.banner.style1.fullscreen .content {
+				min-height: 50vh;
+			}
+
+			.banner.style1.fullscreen .image {
+				height: 50vh;
+			}
+
+			.banner.style1 .image img,
+			.banner.style1.image-position-left .image img,
+			.banner.style1.image-position-right .image img {
+				object-fit: contain;
+				object-position: center bottom;
+			}
+
+	}
