@@ -27,9 +27,8 @@
 	</head>
 	<body class="is-preload">
 
-		<!-- Wrapper -->
 			<div id="wrapper" class="divided">
-				<!-- One -->
+
 					<section class="banner style1 orient-left content-align-left image-position-right fullscreen onload-image-fade-in onload-content-fade-right">
 						<div class="content">
 							<h1>Adam Yudha Pranata</h1>
@@ -43,20 +42,20 @@
 							</ul>
 						</div>
 						<div class="image">
-							<img src="images/banner.webp" alt="Sunset gradient stencil-style portrait of Adam Yudha Pranata with arms crossed" width="960" height="960" fetchpriority="high" />
+
+							<img src="images/banner.webp" alt="Black and white stencil-style portrait of Adam Yudha Pranata with arms crossed" width="960" height="960" fetchpriority="high" />
 						</div>
 					</section>
 
-				<!-- Footer -->
 					<footer class="wrapper style1 align-center">
 						<div class="inner">
+
 							<p>Copyright &copy; 2023 - <span id="current-year">2026</span> <span lang="ja">アダム ユダ プラナタ</span>. All Rights Reserved.</p>
 						</div>
 					</footer>
 
 			</div>
 
-		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
 			<script src="assets/js/jquery.scrollex.min.js"></script>
 			<script src="assets/js/jquery.scrolly.min.js"></script>
@@ -64,6 +63,7 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+
 			<script>
 				document.getElementById('current-year').textContent = new Date().getFullYear();
 			</script>
@@ -74,35 +74,11 @@
 					var tagEl = document.querySelector('.banner .major');
 					if (!nameEl || !tagEl) return;
 
+					if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
 					var els = [nameEl, tagEl];
 
-					function textWidth(node) {
-						var range = document.createRange();
-						range.selectNodeContents(node);
-						var rects = range.getClientRects(), w = 0;
-						for (var i = 0; i < rects.length; i++) w = Math.max(w, rects[i].width);
-						return Math.ceil(w) + 1;
-					}
-					function fit(el) {
-						el.style.width = '';
-						el.style.width = textWidth(el) + 'px';
-					}
-					function fitAllOnResize() {
-						var timer;
-						window.addEventListener('resize', function () {
-							clearTimeout(timer);
-							timer = setTimeout(function () { els.forEach(fit); }, 150);
-						});
-					}
-
-					if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-						els.forEach(fit);
-						fitAllOnResize();
-						return;
-					}
-
 					var heights = els.map(function (el) { return el.offsetHeight; });
-					var widths = els.map(textWidth);
 
 					var cursor = document.createElement('span');
 					cursor.className = 'typing-cursor';
@@ -111,7 +87,6 @@
 					var items = els.map(function (el, n) {
 						var text = el.textContent.trim();
 						el.style.minHeight = heights[n] + 'px';
-						el.style.width = widths[n] + 'px';
 						el.textContent = '';
 
 						var sr = document.createElement('span');
@@ -130,11 +105,6 @@
 
 					function delay() { return 55 + Math.random() * 65; }
 
-					function finished() {
-						els.forEach(function (el) { el.style.minHeight = ''; });
-						fitAllOnResize(); // ★ GTA
-					}
-
 					function typeLine(n) {
 						var item = items[n];
 						var i = 0;
@@ -147,8 +117,6 @@
 								setTimeout(tick, delay());
 							} else if (n + 1 < items.length) {
 								setTimeout(function () { typeLine(n + 1); }, 450);
-							} else {
-								finished();
 							}
 						})();
 					}
