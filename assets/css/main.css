@@ -153,7 +153,7 @@ input, select, textarea {
 
 	body {
 		background-color: #121212; /* ★ DM */
-		color: #f0e8f0; /* ★ GTA: soft light text */
+		color: #b8bec4; /* ★ DM */
 	}
 
 	body, input, select, textarea {
@@ -170,7 +170,7 @@ input, select, textarea {
 		-ms-transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
 		transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
 		text-decoration: underline;
-		text-decoration-color: rgba(255, 168, 207, 0.55); /* ★ GTA */
+		text-decoration-color: rgba(255, 255, 255, 0.35);
 		text-underline-offset: 0.18em;
 	}
 
@@ -179,7 +179,7 @@ input, select, textarea {
 		}
 
 		a:focus-visible {
-			outline: 2px solid #ffd84d; /* ★ GTA */
+			outline: 2px solid #47D3E5;
 			outline-offset: 3px;
 			border-radius: 2px;
 		}
@@ -333,7 +333,7 @@ input, select, textarea {
 	}
 
 		a:hover {
-			color: #ffd84d; /* ★ GTA */
+			color: #47D3E5;
 		}
 
 	strong, b {
@@ -2205,8 +2205,8 @@ input, select, textarea {
 		input[type="button"]:hover,
 		button:hover,
 		.button:hover {
-			box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-			color: #ffd84d !important; /* ★ GTA */
+			box-shadow: inset 0 0 0 1px #47D3E5;
+			color: #47D3E5 !important;
 		}
 
 		input[type="submit"]:active,
@@ -2214,9 +2214,9 @@ input, select, textarea {
 		input[type="button"]:active,
 		button:active,
 		.button:active {
-			background-color: rgba(255, 216, 77, 0.2); /* ★ GTA */
-			box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-			color: #ffd84d !important; /* ★ GTA */
+			background-color: rgba(71, 211, 229, 0.2);
+			box-shadow: inset 0 0 0 1px #47D3E5;
+			color: #47D3E5 !important;
 		}
 
 		input[type="submit"].primary,
@@ -2234,7 +2234,7 @@ input, select, textarea {
 			input[type="button"].primary:hover,
 			button.primary:hover,
 			.button.primary:hover {
-				background-color: #ffd84d; /* ★ GTA */
+				background-color: #47D3E5;
 			}
 
 			input[type="submit"].primary:active,
@@ -2505,8 +2505,8 @@ input, select, textarea {
 		input[type="url"]:focus,
 		select:focus,
 		textarea:focus {
-			border-color: #ffd84d; /* ★ GTA */
-			box-shadow: 0 0 0 1px #ffd84d; /* ★ GTA */
+			border-color: #47D3E5;
+			box-shadow: 0 0 0 1px #47D3E5;
 		}
 
 	select {
@@ -2537,8 +2537,8 @@ input, select, textarea {
 
 	input[type="checkbox"]:focus + label:before,
 	input[type="radio"]:focus + label:before {
-		border-color: #ffd84d; /* ★ GTA */
-		box-shadow: 0 0 0 1px #ffd84d; /* ★ GTA */
+		border-color: #47D3E5;
+		box-shadow: 0 0 0 1px #47D3E5;
 	}
 
 	::-webkit-input-placeholder {
@@ -2619,22 +2619,63 @@ input, select, textarea {
 		transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, color 0.2s ease-in-out;
 	}
 
+	/* ★ SUNSET: resting icon = black disc + thin white ring.
+	   The ring is now a border-box background layer (instead of an inset shadow), so on hover
+	   it can be replaced by an animated sunset gradient. */
 	.icon.style2:before {
-		background-color: #000000; /* ★ DM: black fill */
-		box-shadow: inset 0 0 0 1px #ffa8cf, 0 0 0 rgba(255, 216, 77, 0); /* ★ GTA: light-pink circle */
-		color: #ffa8cf; /* ★ GTA: light-pink logo */
+		background-color: #000000;
+		background-image: linear-gradient(#000000, #000000), linear-gradient(#ffffff, #ffffff);
+		background-origin: border-box;
+		background-clip: padding-box, border-box;
+		border: 1px solid transparent;
+		line-height: calc(2.75em - 2px); /* keeps the logo centred now that there is a 1px border */
+		box-shadow: 0 0 12px 1px rgba(255, 216, 107, 0);
+		color: #ffffff;
 	}
 
-	a.icon.style2:hover:before {
-		background-color: #000000; /* ★ DM: fill stays black */
-		box-shadow: inset 0 0 0 1px #fff4b8, 0 0 18px rgba(255, 216, 77, 0.75); /* ★ GTA: pale-yellow ring + glow */
-		color: #fff4b8; /* ★ GTA: pale-yellow logo */
+	/* ★ SUNSET: hover / press / keyboard focus = spinning pale-yellow -> light-pink -> lavender ring,
+	   logo colour cycling through the same colours, and a soft glow in the matching colour */
+	a.icon.style2:hover:before,
+	a.icon.style2:active:before,
+	a.icon.style2:focus-visible:before {
+		background-image: linear-gradient(#000000, #000000),
+			conic-gradient(from var(--icon-angle, 0deg), #fff0a0, #ffa8cf, #c9a8ff, #ffa8cf, #fff0a0);
+		-webkit-animation: icon-sunset 3.6s linear infinite;
+		animation: icon-sunset 3.6s linear infinite;
 	}
 
-	a.icon.style2:active:before {
-		background-color: #000000; /* ★ DM */
-		box-shadow: inset 0 0 0 1px #fff4b8, 0 0 18px rgba(255, 216, 77, 0.75); /* ★ GTA */
-		color: #fff4b8; /* ★ GTA */
+	@property --icon-angle {
+		syntax: '<angle>';
+		inherits: false;
+		initial-value: 0deg;
+	}
+
+	@-webkit-keyframes icon-sunset {
+		0%   { color: #fff0a0; box-shadow: 0 0 12px 1px rgba(255, 216, 107, 0.5); }
+		33%  { color: #ffa8cf; box-shadow: 0 0 12px 1px rgba(255, 168, 207, 0.5); }
+		66%  { color: #c9a8ff; box-shadow: 0 0 12px 1px rgba(201, 168, 255, 0.5); }
+		100% { color: #fff0a0; box-shadow: 0 0 12px 1px rgba(255, 216, 107, 0.5); }
+	}
+
+	@keyframes icon-sunset {
+		0%   { --icon-angle: 0deg;   color: #fff0a0; box-shadow: 0 0 12px 1px rgba(255, 216, 107, 0.5); }
+		33%  { color: #ffa8cf; box-shadow: 0 0 12px 1px rgba(255, 168, 207, 0.5); }
+		66%  { color: #c9a8ff; box-shadow: 0 0 12px 1px rgba(201, 168, 255, 0.5); }
+		100% { --icon-angle: 360deg; color: #fff0a0; box-shadow: 0 0 12px 1px rgba(255, 216, 107, 0.5); }
+	}
+
+	/* visitors who prefer reduced motion get a still gradient ring + glow instead of the spin */
+	@media (prefers-reduced-motion: reduce) {
+
+		a.icon.style2:hover:before,
+		a.icon.style2:active:before,
+		a.icon.style2:focus-visible:before {
+			-webkit-animation: none;
+			animation: none;
+			color: #ffa8cf;
+			box-shadow: 0 0 12px 1px rgba(255, 168, 207, 0.5);
+		}
+
 	}
 
 /* Image */
@@ -6394,7 +6435,7 @@ input, select, textarea {
 		}
 
 			.gallery.style1 a:hover {
-				color: #ffd84d; /* ★ GTA */
+				color: #47D3E5;
 			}
 
 		.gallery.style1 strong, .gallery.style1 b {
@@ -6433,8 +6474,8 @@ input, select, textarea {
 			.gallery.style1 input[type="button"]:hover,
 			.gallery.style1 button:hover,
 			.gallery.style1 .button:hover {
-				box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-				color: #ffd84d !important; /* ★ GTA */
+				box-shadow: inset 0 0 0 1px #47D3E5;
+				color: #47D3E5 !important;
 			}
 
 			.gallery.style1 input[type="submit"]:active,
@@ -6442,9 +6483,9 @@ input, select, textarea {
 			.gallery.style1 input[type="button"]:active,
 			.gallery.style1 button:active,
 			.gallery.style1 .button:active {
-				background-color: rgba(255, 216, 77, 0.2); /* ★ GTA */
-				box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-				color: #ffd84d !important; /* ★ GTA */
+				background-color: rgba(71, 211, 229, 0.2);
+				box-shadow: inset 0 0 0 1px #47D3E5;
+				color: #47D3E5 !important;
 			}
 
 			.gallery.style1 input[type="submit"].primary,
@@ -6462,7 +6503,7 @@ input, select, textarea {
 				.gallery.style1 input[type="button"].primary:hover,
 				.gallery.style1 button.primary:hover,
 				.gallery.style1 .button.primary:hover {
-					background-color: #ffd84d; /* ★ GTA */
+					background-color: #47D3E5;
 				}
 
 				.gallery.style1 input[type="submit"].primary:active,
@@ -6718,7 +6759,7 @@ input, select, textarea {
 		}
 
 			.gallery.style2 a:hover {
-				color: #ffd84d; /* ★ GTA */
+				color: #47D3E5;
 			}
 
 		.gallery.style2 strong, .gallery.style2 b {
@@ -6757,8 +6798,8 @@ input, select, textarea {
 			.gallery.style2 input[type="button"]:hover,
 			.gallery.style2 button:hover,
 			.gallery.style2 .button:hover {
-				box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-				color: #ffd84d !important; /* ★ GTA */
+				box-shadow: inset 0 0 0 1px #47D3E5;
+				color: #47D3E5 !important;
 			}
 
 			.gallery.style2 input[type="submit"]:active,
@@ -6766,9 +6807,9 @@ input, select, textarea {
 			.gallery.style2 input[type="button"]:active,
 			.gallery.style2 button:active,
 			.gallery.style2 .button:active {
-				background-color: rgba(255, 216, 77, 0.2); /* ★ GTA */
-				box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-				color: #ffd84d !important; /* ★ GTA */
+				background-color: rgba(71, 211, 229, 0.2);
+				box-shadow: inset 0 0 0 1px #47D3E5;
+				color: #47D3E5 !important;
 			}
 
 			.gallery.style2 input[type="submit"].primary,
@@ -6786,7 +6827,7 @@ input, select, textarea {
 				.gallery.style2 input[type="button"].primary:hover,
 				.gallery.style2 button.primary:hover,
 				.gallery.style2 .button.primary:hover {
-					background-color: #ffd84d; /* ★ GTA */
+					background-color: #47D3E5;
 				}
 
 				.gallery.style2 input[type="submit"].primary:active,
@@ -8281,7 +8322,7 @@ input, select, textarea {
 			}
 
 				#wrapper > .invert a:hover {
-					color: #ffd84d; /* ★ GTA */
+					color: #47D3E5;
 				}
 
 			#wrapper > .invert strong, #wrapper > .invert b {
@@ -8324,8 +8365,8 @@ input, select, textarea {
 				#wrapper > .invert input[type="button"]:hover,
 				#wrapper > .invert button:hover,
 				#wrapper > .invert .button:hover {
-					box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-					color: #ffd84d !important; /* ★ GTA */
+					box-shadow: inset 0 0 0 1px #47D3E5;
+					color: #47D3E5 !important;
 				}
 
 				#wrapper > .invert input[type="submit"]:active,
@@ -8333,9 +8374,9 @@ input, select, textarea {
 				#wrapper > .invert input[type="button"]:active,
 				#wrapper > .invert button:active,
 				#wrapper > .invert .button:active {
-					background-color: rgba(255, 216, 77, 0.2); /* ★ GTA */
-					box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-					color: #ffd84d !important; /* ★ GTA */
+					background-color: rgba(71, 211, 229, 0.2);
+					box-shadow: inset 0 0 0 1px #47D3E5;
+					color: #47D3E5 !important;
 				}
 
 				#wrapper > .invert input[type="submit"].primary,
@@ -8353,7 +8394,7 @@ input, select, textarea {
 					#wrapper > .invert input[type="button"].primary:hover,
 					#wrapper > .invert button.primary:hover,
 					#wrapper > .invert .button.primary:hover {
-						background-color: #ffd84d; /* ★ GTA */
+						background-color: #47D3E5;
 					}
 
 					#wrapper > .invert input[type="submit"].primary:active,
@@ -8387,8 +8428,8 @@ input, select, textarea {
 				#wrapper > .invert input[type="url"]:focus,
 				#wrapper > .invert select:focus,
 				#wrapper > .invert textarea:focus {
-					border-color: #ffd84d; /* ★ GTA */
-					box-shadow: 0 0 0 1px #ffd84d; /* ★ GTA */
+					border-color: #47D3E5;
+					box-shadow: 0 0 0 1px #47D3E5;
 				}
 
 			#wrapper > .invert select {
@@ -8419,8 +8460,8 @@ input, select, textarea {
 
 			#wrapper > .invert input[type="checkbox"]:focus + label:before,
 			#wrapper > .invert input[type="radio"]:focus + label:before {
-				border-color: #ffd84d; /* ★ GTA */
-				box-shadow: 0 0 0 1px #ffd84d; /* ★ GTA */
+				border-color: #47D3E5;
+				box-shadow: 0 0 0 1px #47D3E5;
 			}
 
 			#wrapper > .invert ::-webkit-input-placeholder {
@@ -8444,14 +8485,14 @@ input, select, textarea {
 			}
 
 			#wrapper > .invert a.icon.style2:hover:before {
-				box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-				color: #ffd84d; /* ★ GTA */
+				box-shadow: inset 0 0 0 1px #47D3E5;
+				color: #47D3E5;
 			}
 
 			#wrapper > .invert a.icon.style2:active:before {
-				background-color: rgba(255, 216, 77, 0.1); /* ★ GTA */
-				box-shadow: inset 0 0 0 1px #ffd84d; /* ★ GTA */
-				color: #ffd84d; /* ★ GTA */
+				background-color: rgba(71, 211, 229, 0.1);
+				box-shadow: inset 0 0 0 1px #47D3E5;
+				color: #47D3E5;
 			}
 
 			#wrapper > .invert ul.alt li {
@@ -8621,7 +8662,7 @@ input, select, textarea {
 	}
 
 	::selection {
-		background: rgba(255, 168, 207, 0.35); /* ★ GTA */
+		background: rgba(71, 211, 229, 0.35);
 		color: #ffffff;
 	}
 
@@ -8639,10 +8680,7 @@ input, select, textarea {
 		outline: none;
 	}
 
-	/* keyboard users still get a visible ring, drawn around the circle only */
-	a.icon.style2:focus-visible:before {
-		box-shadow: inset 0 0 0 1px #fff4b8, 0 0 0 3px rgba(255, 216, 77, 0.5); /* ★ GTA */
-	}
+	/* (keyboard focus on the round icons now uses the same glowing sunset ring as hover — see the icon rules above) */
 
 	/* The Threads glyph only exists in Font Awesome 6 (loaded from the CDN in index.html) */
 	.icon.brands.fa-threads:before {
@@ -8651,17 +8689,31 @@ input, select, textarea {
 
 /* ★ NEW: typing animation (cursor + screen-reader-only text) */
 
+	/* ★ SUNSET: the cursor is a sunset gradient (light at the top, darker at the bottom).
+	   It still blinks, and its colours slowly slide from the light end to the dark end and back. */
 	.typing-cursor {
 		display: inline-block;
 		width: 0.08em;
 		height: 1em;
 		margin-left: 0.12em;
-		background-color: #ffd84d; /* ★ GTA: yellow cursor */
-		box-shadow: 0 0 10px rgba(255, 216, 77, 0.85); /* ★ GTA: glow */
+		background-color: #ffa8cf;
+		background-image: linear-gradient(180deg, #fff0a0 0%, #ffd86b 18%, #ffa8cf 40%, #ff6fa8 60%, #d1409a 80%, #7a35c9 100%);
+		background-size: 100% 300%;
+		background-position: 0% 0%;
+		box-shadow: 0 0 10px rgba(255, 216, 107, 0.85);
 		vertical-align: text-bottom;
-		-moz-animation: typing-blink 1s steps(1) infinite;
-		-webkit-animation: typing-blink 1s steps(1) infinite;
-		animation: typing-blink 1s steps(1) infinite;
+		-webkit-animation: typing-blink 1s steps(1) infinite, cursor-sunset 4.5s ease-in-out infinite alternate;
+		animation: typing-blink 1s steps(1) infinite, cursor-sunset 4.5s ease-in-out infinite alternate;
+	}
+
+	@-webkit-keyframes cursor-sunset {
+		0%   { background-position: 0% 0%;   box-shadow: 0 0 10px rgba(255, 216, 107, 0.85); }
+		100% { background-position: 0% 100%; box-shadow: 0 0 10px rgba(170, 70, 200, 0.85); }
+	}
+
+	@keyframes cursor-sunset {
+		0%   { background-position: 0% 0%;   box-shadow: 0 0 10px rgba(255, 216, 107, 0.85); }
+		100% { background-position: 0% 100%; box-shadow: 0 0 10px rgba(170, 70, 200, 0.85); }
 	}
 
 	@-moz-keyframes typing-blink {
@@ -8732,29 +8784,5 @@ input, select, textarea {
 				object-fit: contain;
 				object-position: center bottom;
 			}
-
-	}
-
-/* ★ GTA: light sunset gradient text (pale yellow -> light pink -> lavender) */
-
-	.banner.style1 h1,
-	.banner.style1 p.major {
-		width: fit-content;
-		max-width: 100%;
-		background-image: linear-gradient(100deg, #fff0a0 0%, #ffd86b 24%, #ffa8cf 62%, #c9a8ff 100%);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
-		-webkit-text-fill-color: transparent;
-	}
-
-	@media screen and (max-aspect-ratio: 5/4) {
-
-		/* the text blocks now shrink to their text, so centre them in the stacked layout */
-		.banner.style1 h1,
-		.banner.style1 p.major {
-			margin-left: auto;
-			margin-right: auto;
-		}
 
 	}
