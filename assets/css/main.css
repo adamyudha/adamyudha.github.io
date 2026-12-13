@@ -2626,15 +2626,15 @@ input, select, textarea {
 	}
 
 	a.icon.style2:hover:before {
-		background-color: #ffffff; /* ★ DM: white fill on hover */
-		box-shadow: inset 0 0 0 1px #ffffff; /* ★ DM */
-		color: #000000; /* ★ DM: black logo on hover */
+		background-color: #000000; /* ★ DM: fill stays black */
+		box-shadow: inset 0 0 0 1px #47D3E5; /* ★ DM: ring turns cyan */
+		color: #47D3E5; /* ★ DM: logo turns cyan */
 	}
 
 	a.icon.style2:active:before {
-		background-color: #ffffff; /* ★ DM */
-		box-shadow: inset 0 0 0 1px #ffffff; /* ★ DM */
-		color: #000000; /* ★ DM */
+		background-color: #000000; /* ★ DM */
+		box-shadow: inset 0 0 0 1px #47D3E5; /* ★ DM */
+		color: #47D3E5; /* ★ DM */
 	}
 
 /* Image */
