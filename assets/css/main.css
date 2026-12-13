@@ -8648,3 +8648,41 @@ input, select, textarea {
 	.icon.brands.fa-threads:before {
 		font-family: 'Font Awesome 6 Brands';
 	}
+
+/* ★ NEW: typing animation (cursor + screen-reader-only text) */
+
+	.typing-cursor {
+		display: inline-block;
+		width: 0.08em;
+		height: 1em;
+		margin-left: 0.12em;
+		background-color: #47D3E5;
+		vertical-align: text-bottom;
+		-moz-animation: typing-blink 1s steps(1) infinite;
+		-webkit-animation: typing-blink 1s steps(1) infinite;
+		animation: typing-blink 1s steps(1) infinite;
+	}
+
+	@-moz-keyframes typing-blink {
+		50% { opacity: 0; }
+	}
+
+	@-webkit-keyframes typing-blink {
+		50% { opacity: 0; }
+	}
+
+	@keyframes typing-blink {
+		50% { opacity: 0; }
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
