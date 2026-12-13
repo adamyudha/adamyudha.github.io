@@ -40,7 +40,7 @@
 				<!-- Footer -->
 					<footer class="wrapper style1 align-center">
 						<div class="inner">
-							<p>Copyright &copy; 2023 - 2026 アダム ユダ プラナタ. All Rights Reserved.</p>
+							<p>Copyright &copy; 2023 - <span id="current-year">2026</span> <!-- ★ CHANGED: year is now updated automatically --> アダム ユダ プラナタ. All Rights Reserved.</p>
 						</div>
 					</footer>
 
@@ -54,6 +54,11 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+
+		<!-- ★ CHANGED: sets the footer year to the current year (shows 2026 as a fallback if JavaScript is off) -->
+			<script>
+				document.getElementById('current-year').textContent = new Date().getFullYear();
+			</script>
 
 	</body>
 </html>
