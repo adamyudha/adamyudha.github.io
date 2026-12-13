@@ -1,18 +1,14 @@
 <!DOCTYPE HTML>
-<!-- ★ CHANGED: added lang="en" -->
 <html lang="en">
 	<head>
 		<title>Yudha's Personal Website</title>
 		<meta charset="utf-8" />
 
-		<!-- ★ CHANGED: removed user-scalable=no so visitors can pinch-to-zoom -->
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-		<!-- ★ CHANGED: dark mode (scrollbars, mobile browser bar) -->
 		<meta name="color-scheme" content="dark" />
 		<meta name="theme-color" content="#121212" />
 
-		<!-- ★ CHANGED: description + link preview tags (WhatsApp, Threads, Facebook, search results) -->
 		<meta name="description" content="Personal website of Adam Yudha Pranata, a moderate generalist." />
 		<link rel="canonical" href="https://adamyudha.com/" />
 		<meta property="og:type" content="website" />
@@ -21,9 +17,7 @@
 		<meta property="og:url" content="https://adamyudha.com/" />
 		<meta property="og:image" content="https://adamyudha.com/images/banner.webp" />
 		<meta name="twitter:card" content="summary" />
-		<!-- ★ END CHANGED -->
 
-		<!-- ★ CHANGED: start the connection to the icon CDN early -->
 		<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
 		<link rel="stylesheet" href="assets/css/main.css" />
@@ -33,39 +27,34 @@
 	</head>
 	<body class="is-preload">
 
-		<!-- Wrapper -->
 			<div id="wrapper" class="divided">
 
-				<!-- One -->
 					<section class="banner style1 orient-left content-align-left image-position-right fullscreen onload-image-fade-in onload-content-fade-right">
 						<div class="content">
 							<h1>Adam Yudha Pranata</h1>
 							<p class="major">A moderate generalist.</p>
-						<!-- ★ CHANGED (icon links): added aria-label (screen readers) and rel="noopener noreferrer" -->
 						<ul class="icons">
-								<li><a href="https://www.facebook.com/yudhadam" class="icon brands style2 fa-facebook-f" aria-label="Facebook" rel="noopener noreferrer"><span class="label">Facebook</span></a></li>
-								<li><a href="https://www.instagram.com/yudhadam/" class="icon brands style2 fa-instagram" aria-label="Instagram" rel="noopener noreferrer"><span class="label">Instagram</span></a></li>
-								<li><a href="https://www.threads.net/@yudhadam" class="icon brands style2 fa-threads" aria-label="Threads" rel="noopener noreferrer"><span class="label">Threads</span></a></li>
-								<li><a href="https://steamcommunity.com/id/adamyudha" class="icon brands style2 fa-steam" aria-label="Steam" rel="noopener noreferrer"><span class="label">Steam</span></a></li>
+								<li><a href="https://www.facebook.com/yudhadam" class="icon brands style2 fa-facebook-f" aria-label="Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer"><span class="label">Facebook</span></a></li>
+								<li><a href="https://www.instagram.com/yudhadam/" class="icon brands style2 fa-instagram" aria-label="Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer"><span class="label">Instagram</span></a></li>
+								<li><a href="https://www.threads.net/@yudhadam" class="icon brands style2 fa-threads" aria-label="Threads (opens in a new tab)" target="_blank" rel="noopener noreferrer"><span class="label">Threads</span></a></li>
+								<li><a href="https://steamcommunity.com/id/adamyudha" class="icon brands style2 fa-steam" aria-label="Steam (opens in a new tab)" target="_blank" rel="noopener noreferrer"><span class="label">Steam</span></a></li>
 							</ul>
 						</div>
 						<div class="image">
-							<!-- ★ CHANGED: real alt text, width/height (no layout jump), fetchpriority (loads first) -->
+
 							<img src="images/banner.webp" alt="Black and white stencil-style portrait of Adam Yudha Pranata with arms crossed" width="960" height="960" fetchpriority="high" />
 						</div>
 					</section>
 
-				<!-- Footer -->
 					<footer class="wrapper style1 align-center">
 						<div class="inner">
-							<!-- ★ CHANGED: year updates automatically; Japanese text tagged lang="ja" -->
+
 							<p>Copyright &copy; 2023 - <span id="current-year">2026</span> <span lang="ja">アダム ユダ プラナタ</span>. All Rights Reserved.</p>
 						</div>
 					</footer>
 
 			</div>
 
-		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
 			<script src="assets/js/jquery.scrollex.min.js"></script>
 			<script src="assets/js/jquery.scrolly.min.js"></script>
@@ -74,32 +63,26 @@
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-		<!-- ★ CHANGED: sets the footer year to the current year (2026 shown if JavaScript is off) -->
 			<script>
 				document.getElementById('current-year').textContent = new Date().getFullYear();
 			</script>
 
-		<!-- ★ NEW: typing animation — name first, then the tagline; one cursor moves from line to line and keeps blinking at the end -->
 			<script>
 				(function () {
 					var nameEl = document.querySelector('.banner h1');
 					var tagEl = document.querySelector('.banner .major');
 					if (!nameEl || !tagEl) return;
 
-					// Respect visitors who prefer reduced motion: leave the text as is
 					if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 					var els = [nameEl, tagEl];
 
-					// 1) measure first, so the layout does not jump while typing
 					var heights = els.map(function (el) { return el.offsetHeight; });
 
-					// 2) one shared cursor
 					var cursor = document.createElement('span');
 					cursor.className = 'typing-cursor';
 					cursor.setAttribute('aria-hidden', 'true');
 
-					// 3) empty each line; keep the full text for screen readers
 					var items = els.map(function (el, n) {
 						var text = el.textContent.trim();
 						el.style.minHeight = heights[n] + 'px';
@@ -117,14 +100,14 @@
 						return { el: el, text: text, typed: typed };
 					});
 
-					items[0].el.appendChild(cursor); // cursor waits at the start of the name
+					items[0].el.appendChild(cursor);
 
 					function delay() { return 55 + Math.random() * 65; }
 
 					function typeLine(n) {
 						var item = items[n];
 						var i = 0;
-						item.el.appendChild(cursor); // move the cursor to this line
+						item.el.appendChild(cursor);
 
 						(function tick() {
 							i++;
@@ -132,13 +115,12 @@
 							if (i < item.text.length) {
 								setTimeout(tick, delay());
 							} else if (n + 1 < items.length) {
-								setTimeout(function () { typeLine(n + 1); }, 450); // short pause, then next line
+								setTimeout(function () { typeLine(n + 1); }, 450);
 							}
-							// last line finished: the cursor stays after the "." and keeps blinking
 						})();
 					}
 
-					setTimeout(function () { typeLine(0); }, 900); // wait for the page fade-in first
+					setTimeout(function () { typeLine(0); }, 900);
 				})();
 			</script>
 
