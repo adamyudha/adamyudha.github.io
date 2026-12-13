@@ -1,15 +1,20 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 	<head>
 		<title>Yudha's Personal Website</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-
-		<!-- ★ CHANGED: tells the browser this page is dark (scrollbars, mobile browser bar) -->
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="color-scheme" content="dark" />
 		<meta name="theme-color" content="#121212" />
-		<!-- ★ END CHANGED -->
-
+		<meta name="description" content="Personal website of Adam Yudha Pranata, a moderate generalist." />
+		<link rel="canonical" href="https://adamyudha.com/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Adam Yudha Pranata" />
+		<meta property="og:description" content="A moderate generalist." />
+		<meta property="og:url" content="https://adamyudha.com/" />
+		<meta property="og:image" content="https://adamyudha.com/images/banner.webp" />
+		<meta name="twitter:card" content="summary" />
+		<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
@@ -26,21 +31,21 @@
 							<h1>Adam Yudha Pranata</h1>
 							<p class="major">A moderate generalist.</p>
 						<ul class="icons">
-								<li><a href="https://www.facebook.com/yudhadam" class="icon brands style2 fa-facebook-f"><span class="label">Facebook</span></a></li>
-								<li><a href="https://www.instagram.com/yudhadam/" class="icon brands style2 fa-instagram"><span class="label">Instagram</span></a></li>
-								<li><a href="https://www.threads.net/@yudhadam" class="icon brands style2 fa-threads"><span class="label">Threads</span></a></li>
-								<li><a href="https://steamcommunity.com/id/adamyudha" class="icon brands style2 fa-steam"><span class="label">Steam</span></a></li>
+								<li><a href="https://www.facebook.com/yudhadam" class="icon brands style2 fa-facebook-f" aria-label="Facebook" rel="noopener noreferrer"><span class="label">Facebook</span></a></li>
+								<li><a href="https://www.instagram.com/yudhadam/" class="icon brands style2 fa-instagram" aria-label="Instagram" rel="noopener noreferrer"><span class="label">Instagram</span></a></li>
+								<li><a href="https://www.threads.net/@yudhadam" class="icon brands style2 fa-threads" aria-label="Threads" rel="noopener noreferrer"><span class="label">Threads</span></a></li>
+								<li><a href="https://steamcommunity.com/id/adamyudha" class="icon brands style2 fa-steam" aria-label="Steam" rel="noopener noreferrer"><span class="label">Steam</span></a></li>
 							</ul>
 						</div>
 						<div class="image">
-							<img src="images/banner.webp" alt="" />
+							<img src="images/banner.webp" alt="Black and white stencil-style portrait of Adam Yudha Pranata with arms crossed" width="960" height="960" fetchpriority="high" />
 						</div>
 					</section>
 
 				<!-- Footer -->
 					<footer class="wrapper style1 align-center">
 						<div class="inner">
-							<p>Copyright &copy; 2023 - <span id="current-year">2026</span> <!-- ★ CHANGED: year is now updated automatically --> アダム ユダ プラナタ. All Rights Reserved.</p>
+							<p>Copyright &copy; 2023 - <span id="current-year">2026</span> <span lang="ja">アダム ユダ プラナタ</span>. All Rights Reserved.</p>
 						</div>
 					</footer>
 
@@ -54,8 +59,6 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
-
-		<!-- ★ CHANGED: sets the footer year to the current year (shows 2026 as a fallback if JavaScript is off) -->
 			<script>
 				document.getElementById('current-year').textContent = new Date().getFullYear();
 			</script>
