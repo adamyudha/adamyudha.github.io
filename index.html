@@ -4,10 +4,87 @@
 		<title>Yudha's Personal Website</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+		<!-- ★★★ CHANGED (1/3): tells the browser this page is dark (dark scrollbars, form controls, mobile browser bar) ★★★ -->
+		<meta name="color-scheme" content="dark" />
+		<meta name="theme-color" content="#121212" />
+		<!-- ★★★ END CHANGED (1/3) ★★★ -->
+
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+		<!-- ★★★ CHANGED (2/3): dark mode overrides. Placed AFTER main.css so they win. ★★★ -->
+		<style>
+			:root {
+				color-scheme: dark;
+				--dm-bg:        #121212;  /* page + banner background */
+				--dm-bg-footer: #0c0c0c;  /* footer background (slightly darker) */
+				--dm-text:      #b8bec4;  /* body text */
+				--dm-heading:   #f2f4f5;  /* headings */
+				--dm-accent:    #7cc4ff;  /* links / hover */
+				--dm-border:    rgba(255, 255, 255, 0.15);
+				--dm-icon-bg:   #23272b;  /* social icon button */
+			}
+
+			/* Page + sections */
+			html, body,
+			#wrapper,
+			#wrapper > section,
+			.banner.style1 {
+				background-color: var(--dm-bg) !important;
+				color: var(--dm-text) !important;
+			}
+
+			/* Headings and the tagline ("A moderate generalist.") */
+			h1, h2, h3, h4, h5, h6,
+			.banner.style1 h1,
+			.banner.style1 .major,
+			.banner.style1 p.major {
+				color: var(--dm-heading) !important;
+			}
+
+			/* Paragraphs and links */
+			.banner.style1 p { color: var(--dm-text) !important; }
+			a { color: var(--dm-accent); border-bottom-color: var(--dm-border); }
+			a:hover { color: #ffffff !important; }
+
+			/* Social icons (Facebook, Instagram, Threads, Steam) */
+			.icons .icon.style2,
+			ul.icons li a.icon {
+				background-color: var(--dm-icon-bg) !important;
+				color: var(--dm-heading) !important;
+				border-color: var(--dm-border) !important;
+				box-shadow: none !important;
+			}
+			.icons .icon.style2:before,
+			ul.icons li a.icon:before {
+				color: var(--dm-heading) !important;
+			}
+			.icons .icon.style2:hover,
+			ul.icons li a.icon:hover {
+				background-color: var(--dm-accent) !important;
+				border-color: var(--dm-accent) !important;
+			}
+			.icons .icon.style2:hover:before,
+			ul.icons li a.icon:hover:before {
+				color: #121212 !important;
+			}
+
+			/* Footer */
+			footer.wrapper.style1,
+			#wrapper > footer {
+				background-color: var(--dm-bg-footer) !important;
+				color: var(--dm-text) !important;
+				border-top: 1px solid var(--dm-border);
+			}
+			footer.wrapper.style1 p { color: var(--dm-text) !important; }
+
+			/* Divider lines between sections */
+			#wrapper.divided > * { border-color: var(--dm-border) !important; }
+		</style>
+		<!-- ★★★ END CHANGED (2/3) ★★★ -->
 	</head>
 	<body class="is-preload">
 
@@ -49,7 +126,7 @@
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
+		<!-- ★★★ CHANGED (3/3): nothing else was touched. All content, links, images and scripts are identical to your original. ★★★ -->
+
 	</body>
 </html>
-
-
