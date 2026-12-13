@@ -2620,19 +2620,21 @@ input, select, textarea {
 	}
 
 	.icon.style2:before {
-		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); /* ★ DM */
+		background-color: #000000; /* ★ DM: black fill */
+		box-shadow: inset 0 0 0 1px #ffffff; /* ★ DM: white circle */
+		color: #ffffff; /* ★ DM: white logo */
 	}
 
 	a.icon.style2:hover:before {
-		background-color: rgba(71, 211, 229, 0.12); /* ★ DM */
-		box-shadow: inset 0 0 0 1px #47D3E5;
-		color: #47D3E5;
+		background-color: #ffffff; /* ★ DM: white fill on hover */
+		box-shadow: inset 0 0 0 1px #ffffff; /* ★ DM */
+		color: #000000; /* ★ DM: black logo on hover */
 	}
 
 	a.icon.style2:active:before {
-		background-color: rgba(71, 211, 229, 0.1);
-		box-shadow: inset 0 0 0 1px #47D3E5;
-		color: #47D3E5;
+		background-color: #ffffff; /* ★ DM */
+		box-shadow: inset 0 0 0 1px #ffffff; /* ★ DM */
+		color: #000000; /* ★ DM */
 	}
 
 /* Image */
@@ -8623,14 +8625,23 @@ input, select, textarea {
 		color: #ffffff;
 	}
 
-	/* Round icon buttons: show the focus ring around the circle, not the text box */
+	/* ★ DM: remove the grey box around round icon links (browser tap/focus highlight) */
+	a.icon.style2 {
+		-webkit-tap-highlight-color: transparent;
+		background: none;
+		outline: none;
+		border: 0;
+		box-shadow: none;
+	}
+
+	a.icon.style2:focus,
 	a.icon.style2:focus-visible {
 		outline: none;
 	}
 
+	/* keyboard users still get a visible ring, drawn around the circle only */
 	a.icon.style2:focus-visible:before {
-		box-shadow: inset 0 0 0 2px #47D3E5;
-		color: #47D3E5;
+		box-shadow: inset 0 0 0 1px #ffffff, 0 0 0 3px rgba(255, 255, 255, 0.45);
 	}
 
 	/* The Threads glyph only exists in Font Awesome 6 (loaded from the CDN in index.html) */
