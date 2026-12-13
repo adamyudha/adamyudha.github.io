@@ -153,7 +153,7 @@ input, select, textarea {
 
 	body {
 		background-color: #121212; /* ★ DM */
-		color: #b8bec4; /* ★ DM */
+		color: #cfc4dc; /* ★ GTA */
 	}
 
 	body, input, select, textarea {
@@ -170,7 +170,7 @@ input, select, textarea {
 		-ms-transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
 		transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
 		text-decoration: underline;
-		text-decoration-color: rgba(255, 255, 255, 0.35);
+		text-decoration-color: rgba(255, 94, 138, 0.55); /* ★ GTA */
 		text-underline-offset: 0.18em;
 	}
 
@@ -179,7 +179,7 @@ input, select, textarea {
 		}
 
 		a:focus-visible {
-			outline: 2px solid #47D3E5;
+			outline: 2px solid #ffb347; /* ★ GTA */
 			outline-offset: 3px;
 			border-radius: 2px;
 		}
@@ -333,7 +333,7 @@ input, select, textarea {
 	}
 
 		a:hover {
-			color: #47D3E5;
+			color: #ffb347; /* ★ GTA */
 		}
 
 	strong, b {
@@ -2205,8 +2205,8 @@ input, select, textarea {
 		input[type="button"]:hover,
 		button:hover,
 		.button:hover {
-			box-shadow: inset 0 0 0 1px #47D3E5;
-			color: #47D3E5 !important;
+			box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+			color: #ffb347 !important; /* ★ GTA */
 		}
 
 		input[type="submit"]:active,
@@ -2214,9 +2214,9 @@ input, select, textarea {
 		input[type="button"]:active,
 		button:active,
 		.button:active {
-			background-color: rgba(71, 211, 229, 0.2);
-			box-shadow: inset 0 0 0 1px #47D3E5;
-			color: #47D3E5 !important;
+			background-color: rgba(255, 179, 71, 0.2); /* ★ GTA */
+			box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+			color: #ffb347 !important; /* ★ GTA */
 		}
 
 		input[type="submit"].primary,
@@ -2234,7 +2234,7 @@ input, select, textarea {
 			input[type="button"].primary:hover,
 			button.primary:hover,
 			.button.primary:hover {
-				background-color: #47D3E5;
+				background-color: #ffb347; /* ★ GTA */
 			}
 
 			input[type="submit"].primary:active,
@@ -2505,8 +2505,8 @@ input, select, textarea {
 		input[type="url"]:focus,
 		select:focus,
 		textarea:focus {
-			border-color: #47D3E5;
-			box-shadow: 0 0 0 1px #47D3E5;
+			border-color: #ffb347; /* ★ GTA */
+			box-shadow: 0 0 0 1px #ffb347; /* ★ GTA */
 		}
 
 	select {
@@ -2537,8 +2537,8 @@ input, select, textarea {
 
 	input[type="checkbox"]:focus + label:before,
 	input[type="radio"]:focus + label:before {
-		border-color: #47D3E5;
-		box-shadow: 0 0 0 1px #47D3E5;
+		border-color: #ffb347; /* ★ GTA */
+		box-shadow: 0 0 0 1px #ffb347; /* ★ GTA */
 	}
 
 	::-webkit-input-placeholder {
@@ -2621,20 +2621,20 @@ input, select, textarea {
 
 	.icon.style2:before {
 		background-color: #000000; /* ★ DM: black fill */
-		box-shadow: inset 0 0 0 1px #ffffff; /* ★ DM: white circle */
-		color: #ffffff; /* ★ DM: white logo */
+		box-shadow: inset 0 0 0 1px #ff5e8a, 0 0 0 rgba(255, 179, 71, 0); /* ★ GTA: pink circle */
+		color: #ff5e8a; /* ★ GTA: pink logo */
 	}
 
 	a.icon.style2:hover:before {
 		background-color: #000000; /* ★ DM: fill stays black */
-		box-shadow: inset 0 0 0 1px #47D3E5; /* ★ DM: ring turns cyan */
-		color: #47D3E5; /* ★ DM: logo turns cyan */
+		box-shadow: inset 0 0 0 1px #ffb347, 0 0 16px rgba(255, 179, 71, 0.55); /* ★ GTA */
+		color: #ffb347; /* ★ GTA */
 	}
 
 	a.icon.style2:active:before {
 		background-color: #000000; /* ★ DM */
-		box-shadow: inset 0 0 0 1px #47D3E5; /* ★ DM */
-		color: #47D3E5; /* ★ DM */
+		box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+		color: #ffb347; /* ★ GTA */
 	}
 
 /* Image */
@@ -6394,7 +6394,7 @@ input, select, textarea {
 		}
 
 			.gallery.style1 a:hover {
-				color: #47D3E5;
+				color: #ffb347; /* ★ GTA */
 			}
 
 		.gallery.style1 strong, .gallery.style1 b {
@@ -6433,8 +6433,8 @@ input, select, textarea {
 			.gallery.style1 input[type="button"]:hover,
 			.gallery.style1 button:hover,
 			.gallery.style1 .button:hover {
-				box-shadow: inset 0 0 0 1px #47D3E5;
-				color: #47D3E5 !important;
+				box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+				color: #ffb347 !important; /* ★ GTA */
 			}
 
 			.gallery.style1 input[type="submit"]:active,
@@ -6442,9 +6442,9 @@ input, select, textarea {
 			.gallery.style1 input[type="button"]:active,
 			.gallery.style1 button:active,
 			.gallery.style1 .button:active {
-				background-color: rgba(71, 211, 229, 0.2);
-				box-shadow: inset 0 0 0 1px #47D3E5;
-				color: #47D3E5 !important;
+				background-color: rgba(255, 179, 71, 0.2); /* ★ GTA */
+				box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+				color: #ffb347 !important; /* ★ GTA */
 			}
 
 			.gallery.style1 input[type="submit"].primary,
@@ -6462,7 +6462,7 @@ input, select, textarea {
 				.gallery.style1 input[type="button"].primary:hover,
 				.gallery.style1 button.primary:hover,
 				.gallery.style1 .button.primary:hover {
-					background-color: #47D3E5;
+					background-color: #ffb347; /* ★ GTA */
 				}
 
 				.gallery.style1 input[type="submit"].primary:active,
@@ -6718,7 +6718,7 @@ input, select, textarea {
 		}
 
 			.gallery.style2 a:hover {
-				color: #47D3E5;
+				color: #ffb347; /* ★ GTA */
 			}
 
 		.gallery.style2 strong, .gallery.style2 b {
@@ -6757,8 +6757,8 @@ input, select, textarea {
 			.gallery.style2 input[type="button"]:hover,
 			.gallery.style2 button:hover,
 			.gallery.style2 .button:hover {
-				box-shadow: inset 0 0 0 1px #47D3E5;
-				color: #47D3E5 !important;
+				box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+				color: #ffb347 !important; /* ★ GTA */
 			}
 
 			.gallery.style2 input[type="submit"]:active,
@@ -6766,9 +6766,9 @@ input, select, textarea {
 			.gallery.style2 input[type="button"]:active,
 			.gallery.style2 button:active,
 			.gallery.style2 .button:active {
-				background-color: rgba(71, 211, 229, 0.2);
-				box-shadow: inset 0 0 0 1px #47D3E5;
-				color: #47D3E5 !important;
+				background-color: rgba(255, 179, 71, 0.2); /* ★ GTA */
+				box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+				color: #ffb347 !important; /* ★ GTA */
 			}
 
 			.gallery.style2 input[type="submit"].primary,
@@ -6786,7 +6786,7 @@ input, select, textarea {
 				.gallery.style2 input[type="button"].primary:hover,
 				.gallery.style2 button.primary:hover,
 				.gallery.style2 .button.primary:hover {
-					background-color: #47D3E5;
+					background-color: #ffb347; /* ★ GTA */
 				}
 
 				.gallery.style2 input[type="submit"].primary:active,
@@ -8281,7 +8281,7 @@ input, select, textarea {
 			}
 
 				#wrapper > .invert a:hover {
-					color: #47D3E5;
+					color: #ffb347; /* ★ GTA */
 				}
 
 			#wrapper > .invert strong, #wrapper > .invert b {
@@ -8324,8 +8324,8 @@ input, select, textarea {
 				#wrapper > .invert input[type="button"]:hover,
 				#wrapper > .invert button:hover,
 				#wrapper > .invert .button:hover {
-					box-shadow: inset 0 0 0 1px #47D3E5;
-					color: #47D3E5 !important;
+					box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+					color: #ffb347 !important; /* ★ GTA */
 				}
 
 				#wrapper > .invert input[type="submit"]:active,
@@ -8333,9 +8333,9 @@ input, select, textarea {
 				#wrapper > .invert input[type="button"]:active,
 				#wrapper > .invert button:active,
 				#wrapper > .invert .button:active {
-					background-color: rgba(71, 211, 229, 0.2);
-					box-shadow: inset 0 0 0 1px #47D3E5;
-					color: #47D3E5 !important;
+					background-color: rgba(255, 179, 71, 0.2); /* ★ GTA */
+					box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+					color: #ffb347 !important; /* ★ GTA */
 				}
 
 				#wrapper > .invert input[type="submit"].primary,
@@ -8353,7 +8353,7 @@ input, select, textarea {
 					#wrapper > .invert input[type="button"].primary:hover,
 					#wrapper > .invert button.primary:hover,
 					#wrapper > .invert .button.primary:hover {
-						background-color: #47D3E5;
+						background-color: #ffb347; /* ★ GTA */
 					}
 
 					#wrapper > .invert input[type="submit"].primary:active,
@@ -8387,8 +8387,8 @@ input, select, textarea {
 				#wrapper > .invert input[type="url"]:focus,
 				#wrapper > .invert select:focus,
 				#wrapper > .invert textarea:focus {
-					border-color: #47D3E5;
-					box-shadow: 0 0 0 1px #47D3E5;
+					border-color: #ffb347; /* ★ GTA */
+					box-shadow: 0 0 0 1px #ffb347; /* ★ GTA */
 				}
 
 			#wrapper > .invert select {
@@ -8419,8 +8419,8 @@ input, select, textarea {
 
 			#wrapper > .invert input[type="checkbox"]:focus + label:before,
 			#wrapper > .invert input[type="radio"]:focus + label:before {
-				border-color: #47D3E5;
-				box-shadow: 0 0 0 1px #47D3E5;
+				border-color: #ffb347; /* ★ GTA */
+				box-shadow: 0 0 0 1px #ffb347; /* ★ GTA */
 			}
 
 			#wrapper > .invert ::-webkit-input-placeholder {
@@ -8444,14 +8444,14 @@ input, select, textarea {
 			}
 
 			#wrapper > .invert a.icon.style2:hover:before {
-				box-shadow: inset 0 0 0 1px #47D3E5;
-				color: #47D3E5;
+				box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+				color: #ffb347; /* ★ GTA */
 			}
 
 			#wrapper > .invert a.icon.style2:active:before {
-				background-color: rgba(71, 211, 229, 0.1);
-				box-shadow: inset 0 0 0 1px #47D3E5;
-				color: #47D3E5;
+				background-color: rgba(255, 179, 71, 0.1); /* ★ GTA */
+				box-shadow: inset 0 0 0 1px #ffb347; /* ★ GTA */
+				color: #ffb347; /* ★ GTA */
 			}
 
 			#wrapper > .invert ul.alt li {
@@ -8621,7 +8621,7 @@ input, select, textarea {
 	}
 
 	::selection {
-		background: rgba(71, 211, 229, 0.35);
+		background: rgba(255, 94, 138, 0.4); /* ★ GTA */
 		color: #ffffff;
 	}
 
@@ -8641,7 +8641,7 @@ input, select, textarea {
 
 	/* keyboard users still get a visible ring, drawn around the circle only */
 	a.icon.style2:focus-visible:before {
-		box-shadow: inset 0 0 0 1px #ffffff, 0 0 0 3px rgba(255, 255, 255, 0.45);
+		box-shadow: inset 0 0 0 1px #ffb347, 0 0 0 3px rgba(255, 179, 71, 0.45); /* ★ GTA */
 	}
 
 	/* The Threads glyph only exists in Font Awesome 6 (loaded from the CDN in index.html) */
@@ -8656,7 +8656,8 @@ input, select, textarea {
 		width: 0.08em;
 		height: 1em;
 		margin-left: 0.12em;
-		background-color: #47D3E5;
+		background-color: #ff5e8a; /* ★ GTA: pink cursor */
+		box-shadow: 0 0 10px rgba(255, 94, 138, 0.85); /* ★ GTA: glow */
 		vertical-align: text-bottom;
 		-moz-animation: typing-blink 1s steps(1) infinite;
 		-webkit-animation: typing-blink 1s steps(1) infinite;
@@ -8731,5 +8732,29 @@ input, select, textarea {
 				object-fit: contain;
 				object-position: center bottom;
 			}
+
+	}
+
+/* ★ GTA: sunset-gradient text (name + tagline), matching the banner-gta4 gradient fill */
+
+	.banner.style1 h1,
+	.banner.style1 p.major {
+		width: fit-content;
+		max-width: 100%;
+		background-image: linear-gradient(90deg, #ffb347 0%, #ff5e8a 38%, #e0409f 68%, #a76bff 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
+	}
+
+	@media screen and (max-aspect-ratio: 5/4) {
+
+		/* the text blocks now shrink to their text, so centre them in the stacked layout */
+		.banner.style1 h1,
+		.banner.style1 p.major {
+			margin-left: auto;
+			margin-right: auto;
+		}
 
 	}
